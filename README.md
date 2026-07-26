@@ -15,12 +15,6 @@
 
 ---
 
-## The Problem
-
-TritonAI Harness is powerful. But reaching it from your phone through a raw SSH session is awful — no project awareness, no structured feedback, no approval flow. Just a wall of text in a tiny terminal.
-
-## The Solution
-
 This bridge turns Telegram into a **native control surface** for your TritonAI Harness instance. Start sessions, send prompts, review model output, approve tool calls, and manage projects — all from the Telegram app on your phone or desktop.
 
 ```mermaid
