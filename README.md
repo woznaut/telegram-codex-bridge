@@ -1,31 +1,14 @@
-<!-- docmeta
-role: entry
-layer: 1
-parent: null
-children: []
-summary: public repository entry point for Codex Console and its documentation trees
-read_when:
-  - first entry into the repository
-  - need to choose between human docs and coding-agent routing
-skip_when:
-  - the exact domain doc or source file is already known
-source_of_truth:
-  - README.md
-  - docs/INDEX.md
-  - AGENTS.md
--->
-
-<h1 align="center">Codex Console</h1>
+<h1 align="center">Telegram Bridge — TritonAI Harness</h1>
 
 <p align="center">
-  <strong>Control Codex from chat. No terminal. No laptop. Just your phone.</strong>
+  <strong>Control your TritonAI Harness from Telegram. No terminal. No laptop. Just your phone.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/InDreamer/telegram-codex-bridge/actions/workflows/ci.yml"><img src="https://github.com/InDreamer/telegram-codex-bridge/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
-  <a href="https://github.com/InDreamer/telegram-codex-bridge/blob/master/LICENSE"><img src="https://img.shields.io/github/license/InDreamer/telegram-codex-bridge" alt="License"></a>
-  <a href="https://github.com/InDreamer/telegram-codex-bridge/stargazers"><img src="https://img.shields.io/github/stars/InDreamer/telegram-codex-bridge?style=flat" alt="GitHub stars"></a>
-  <a href="https://github.com/InDreamer/telegram-codex-bridge/releases"><img src="https://img.shields.io/github/v/release/InDreamer/telegram-codex-bridge?include_prereleases&label=version" alt="Version"></a>
+  <a href="https://github.com/woznaut/telegram-codex-bridge/actions/workflows/ci.yml"><img src="https://github.com/woznaut/telegram-codex-bridge/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
+  <a href="https://github.com/woznaut/telegram-codex-bridge/blob/master/LICENSE"><img src="https://img.shields.io/github/license/woznaut/telegram-codex-bridge" alt="License"></a>
+  <a href="https://github.com/woznaut/telegram-codex-bridge/stargazers"><img src="https://img.shields.io/github/stars/woznaut/telegram-codex-bridge?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/woznaut/telegram-codex-bridge/releases"><img src="https://img.shields.io/github/v/release/woznaut/telegram-codex-bridge?include_prereleases&label=version" alt="Version"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A524-brightgreen" alt="Node >= 24">
   <img src="https://img.shields.io/badge/platform-linux%20%7C%20macos-blue" alt="Platform">
 </p>
@@ -34,86 +17,62 @@ source_of_truth:
 
 ## The Problem
 
-Codex on a VPS is powerful. But reaching it from your phone through a raw SSH session is awful — no project awareness, no structured feedback, no approval flow. Just a wall of text in a tiny terminal.
+TritonAI Harness is powerful. But reaching it from your phone through a raw SSH session is awful — no project awareness, no structured feedback, no approval flow. Just a wall of text in a tiny terminal.
 
 ## The Solution
 
-Codex Console turns supported chat platforms into **native control surfaces** for your existing Codex installation. It's not a second Codex, not a chatbot wrapper — it's a proper remote control.
-
-This repository/package is still named `telegram-codex-bridge` for compatibility. The product name is **Codex Console**. The internal shared architecture is **Codex Bridge Core**. Telegram is the stable first platform pack and default install path; Feishu is a serious current platform pack. That does not mean every surface is fully platform-neutral yet.
+This bridge turns Telegram into a **native control surface** for your TritonAI Harness instance. Start sessions, send prompts, review model output, approve tool calls, and manage projects — all from the Telegram app on your phone or desktop.
 
 ```mermaid
 flowchart LR
-  TG["📱 Telegram"] --> BR["🔗 Codex Console"]
-  FS["💬 Feishu"] --> BR
-  BR --> CX["⚙️ Codex on your server"]
+  TG["📱 Telegram"] --> BR["🔗 Telegram Bridge"]
+  BR --> CX["⚙️ Harness / Codex CLI"]
   CX --> PRJ["📁 Your project files"]
 ```
 
+## What's New in This Fork
+
+This fork (`woznaut/telegram-codex-bridge`) adds **direct TritonAI Harness support**:
+
+- **Plugin integration** — install directly from the TritonAI Harness plugin marketplace for a zero-touch setup experience
+- **Fully automated setup skill** — a guided workflow walks you through bot creation, bridge installation, service setup, and account binding without manual terminal commands
+- **launchd (macOS) service management** — runs as a background LaunchAgent that starts when you log in
+- **English-first defaults** — the bridge UI defaults to English with all localization patched automatically
+
 ## Quick Install
 
-### Default: Telegram skill path
+### TritonAI Harness Plugin Path (Recommended)
+
+1. Install the **Telegram** plugin from your personal marketplace in TritonAI Harness
+2. Start a new thread and say *"Set up Telegram control for the TritonAI Harness"*
+3. Follow the step-by-step guide — you'll only need to:
+   - Create a bot via Telegram's BotFather and paste the token
+   - Message the bot once to bind your account
+
+Everything else — cloning, building, service setup — is handled automatically.
+
+### Direct Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/InDreamer/telegram-codex-bridge/master/scripts/install-skill-from-github.sh | bash
-```
-
-Then tell Codex:
-
-```
-Use $telegram-codex-linker to set up my Telegram bridge.
-```
-
-The skill handles bridge install, token collection, authorization, and verification. This is the default quick path because Telegram is the stable first pack.
-
-### Feishu pack path
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/InDreamer/telegram-codex-bridge/master/scripts/install-skill-from-github.sh | bash -s -- --pack feishu
-```
-
-Then tell Codex:
-
-```
-Use $feishu-codex-linker to set up my Feishu bridge.
-```
-
-Feishu setup requires a Feishu self-built app, `FEISHU_APP_ID` / `FEISHU_APP_SECRET`, long connection, message receive events, and card callbacks. Use the pack-aware admin docs for the exact checklist and verification flow; do not assume every Telegram UX is equally native in Feishu.
-
-### Alternative: Direct install
-
-Telegram default:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/InDreamer/telegram-codex-bridge/master/scripts/install-from-github.sh | bash -s -- \
+curl -fsSL https://raw.githubusercontent.com/woznaut/telegram-codex-bridge/master/scripts/install-from-github.sh | bash -s -- \
   --pack telegram \
   --telegram-token "<YOUR_BOT_TOKEN>" \
-  --project-scan-roots "$HOME/projects:$HOME/work"
-```
-
-Feishu:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/InDreamer/telegram-codex-bridge/master/scripts/install-from-github.sh | bash -s -- \
-  --pack feishu \
-  --pack-option app-id="<FEISHU_APP_ID>" \
-  --pack-option app-secret="<FEISHU_APP_SECRET>" \
   --project-scan-roots "$HOME/projects:$HOME/work"
 ```
 
 ### Requirements
 
 - An always-on Linux or macOS machine
-- An existing [Codex](https://codex.new) installation
-- A Telegram bot token for the default pack (from [@BotFather](https://t.me/BotFather)), or the matching credentials for another supported pack
+- An existing [TritonAI Harness](https://tritonai.io) or [Codex CLI](https://codex.new) installation
+- A Telegram bot token (from [@BotFather](https://t.me/BotFather))
 - Node >= 24 (if building from source)
 
 ## Who This Is For
 
-- You already run Codex on a server, desktop, or always-on machine
+- You already run TritonAI Harness or Codex CLI on a server, desktop, or always-on machine
 - You want a cleaner phone workflow than SSH plus tmux
 - You prefer self-hosted tools and explicit operator control
-- You are okay with a chat control surface being the control plane into a high-trust runtime
+- You are okay with a chat UI being the control plane into a high-trust runtime
 
 ## What You Get
 
@@ -127,27 +86,24 @@ Watch task progress through clean **runtime cards** instead of terminal noise. U
 
 ### Approval Flows in Chat
 
-When Codex needs your input — approval, questionnaire, or a decision — the bridge renders it as native control-surface UI. No raw protocol messages.
+When the Harness needs your input — approval, questionnaire, or a decision — the bridge renders it as native Telegram UI. No raw protocol messages.
 
 ### Rich Input
 
-- Send a **photo/image** through supported media paths and map it to Codex image input
-- Telegram can turn **voice messages** into transcribed text when voice input is enabled; Feishu voice input is not a current capability
-- Skills, mentions, and local-image inputs are part of the stable Telegram/default-pack UX; other packs expose them according to their capability tier
+- Send a **photo/image** and map it to image input
+- **Voice messages** can be transcribed when voice input is enabled
 
 ### Session Management
 
-Archive, unarchive, rename, and switch between sessions — organized for the active chat surface but linked to your server projects. Platform-specific affordances such as pinning depend on the active pack.
+Archive, unarchive, rename, and switch between sessions — organized for Telegram but linked to your server projects.
 
 ### Full Command Surface
-
-Telegram exposes the reference command surface. Feishu can route the shared command flows through text commands and adapted card surfaces, while its native bot menu intentionally starts smaller.
 
 | Command | What it does |
 |---------|-------------|
 | `/new` | Start a new session with project picker |
 | `/sessions` | List and switch between sessions |
-| `/resume` | Pick a Codex history session for the current project |
+| `/resume` | Pick a history session for the current project |
 | `/inspect` | Detailed view of current activity |
 | `/interrupt` | Stop a running task |
 | `/review` | Review changes in current session |
@@ -161,21 +117,20 @@ Telegram exposes the reference command surface. Feishu can route the shared comm
 ## How It Works
 
 ```
-You (Telegram or Feishu) → Codex Console (on your server) → Codex app-server → your project files
+You (Telegram) → Bridge (on your machine) → Harness app-server → your project files
 ```
 
-- **Telegram** is the stable first control surface and default pack
-- **Feishu** is a current pack for operators who choose it
-- **Codex Console** translates between chat UX and Codex protocol
-- **Codex** remains the execution engine
+- **Telegram** is the control surface
+- **Bridge** translates between Telegram UX and the Harness protocol
+- **Harness / Codex CLI** remains the execution engine
 - Everything runs on **your machine** — self-hosted, single-user, high-trust
 
 ## What It Is Not
 
-- Not a second Codex — it controls your existing one
+- Not a second Harness — it controls your existing one
 - Not a multi-user team bot — it's a personal remote control
 - Not a fake terminal in chat — it's a proper native UI
-- Not a provider layer — your Codex config handles that
+- Not a provider layer — your Harness config handles that
 
 ## After Install
 
@@ -184,12 +139,20 @@ The `ctb` CLI manages your bridge:
 ```bash
 ctb service run         # Start the bridge
 ctb status              # Health check
-ctb authorize pending   # Bind your active-pack account (one-time)
+ctb authorize pending   # Bind your Telegram account (one-time)
 ctb doctor              # Run diagnostics
 ctb update              # Self-update
 ```
 
 Service management is built in — systemd on Linux, LaunchAgent on macOS.
+
+## TritonAI Harness Plugin Structure
+
+```
+.codex-plugin/plugin.json   — Plugin manifest for marketplace install
+skills/SKILL.md             — Automated setup, repair, and rebind workflow
+assets/                     — Plugin icons
+```
 
 ## Development
 
@@ -203,31 +166,26 @@ npm run dev             # Dev mode with hot reload
 
 ## License
 
-Codex Console is released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
 
 ## Documentation
 
-For detailed docs, start here:
-
 - [`docs/INDEX.md`](docs/INDEX.md) — canonical documentation router
-- [`docs/README.md`](docs/README.md) — documentation map
-- [`docs/product/v1-scope.md`](docs/product/v1-scope.md) — product boundary and trust model
-- [`docs/architecture/platform-capability-matrix.md`](docs/architecture/platform-capability-matrix.md) — Telegram/Feishu capability matrix and future Web/App target rows
-- [`docs/operations/install-and-admin.md`](docs/operations/install-and-admin.md) — admin reference
-- [`docs/architecture/current-code-organization.md`](docs/architecture/current-code-organization.md) — code organization
-
-For coding agents, see [`AGENTS.md`](AGENTS.md).
+- [`docs/product/README.md`](docs/product/README.md) — current product behavior
+- [`docs/architecture/README.md`](docs/architecture/README.md) — runtime shape and code organization
+- [`docs/operations/README.md`](docs/operations/README.md) — admin reference
+- [`AGENTS.md`](AGENTS.md) — for coding agents working in this repo
 
 ## Contributing
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md), keep the scope tight, and update the matching docs when behavior changes.
 
-## If This Is Useful
+## Credits
 
-Star the repo, try it on a real Codex host, and [open an issue](https://github.com/InDreamer/telegram-codex-bridge/issues) if the install flow or chat UX still feels rough.
+This project is a fork of [InDreamer/telegram-codex-bridge](https://github.com/InDreamer/telegram-codex-bridge) by VainProphet, adapted for the TritonAI Harness ecosystem with plugin integration, automated setup workflows, and expanded platform support.
 
 ---
 
 <p align="center">
-  <strong>Built by <a href="https://github.com/InDreamer">VainProphet</a></strong> — a prophet who ships tools, not predictions.
+  <strong>Built for the TritonAI Harness community</strong>
 </p>
