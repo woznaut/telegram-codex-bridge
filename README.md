@@ -34,16 +34,18 @@ flowchart LR
 
 This fork (`woznaut/telegram-codex-bridge`) adds **direct TritonAI Harness support**:
 
-- **Plugin integration** — install directly from the TritonAI Harness plugin marketplace for a zero-touch setup experience
-- **Fully automated setup skill** — a guided workflow walks you through bot creation, bridge installation, service setup, and account binding without manual terminal commands
+- **Skill-based setup** — install the Telegram skill into TritonAI Harness for a guided, automated setup experience
+- **Fully automated workflow** — walks you through bot creation, bridge installation, service setup, and account binding without manual terminal commands
 - **launchd (macOS) service management** — runs as a background LaunchAgent that starts when you log in
 - **English-first defaults** — the bridge UI defaults to English with all localization patched automatically
 
 ## Quick Install
 
-### TritonAI Harness Plugin Path (Recommended)
+### TritonAI Harness Skill Path (Recommended)
 
-1. Install the **Telegram** plugin from your personal marketplace in TritonAI Harness
+This repo provides a setup skill at `skills/telegram-codex-linker/`. Install it into your TritonAI Harness:
+
+1. Copy the `skills/telegram-codex-linker` directory to your skills path (e.g., `~/.tritonai-harness/codex/skills/telegram/`)
 2. Start a new thread and say *"Set up Telegram control for the TritonAI Harness"*
 3. Follow the step-by-step guide — you'll only need to:
    - Create a bot via Telegram's BotFather and paste the token
@@ -146,12 +148,13 @@ ctb update              # Self-update
 
 Service management is built in — systemd on Linux, LaunchAgent on macOS.
 
-## TritonAI Harness Plugin Structure
+## Repo Structure
 
 ```
-.codex-plugin/plugin.json   — Plugin manifest for marketplace install
-skills/SKILL.md             — Automated setup, repair, and rebind workflow
-assets/                     — Plugin icons
+skills/telegram-codex-linker/SKILL.md   — Automated setup, repair, and rebind workflow
+scripts/                                — Install scripts (direct and skill-based)
+src/                                    — Bridge application source
+docs/                                   — Documentation
 ```
 
 ## Development
@@ -182,7 +185,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md), keep the scope tight, and update the 
 
 ## Credits
 
-This project is a fork of [InDreamer/telegram-codex-bridge](https://github.com/InDreamer/telegram-codex-bridge) by VainProphet, adapted for the TritonAI Harness ecosystem with plugin integration, automated setup workflows, and expanded platform support.
+This project is a fork of [InDreamer/telegram-codex-bridge](https://github.com/InDreamer/telegram-codex-bridge) by VainProphet, adapted for the TritonAI Harness ecosystem with skill-based setup, automated workflows, and expanded platform support.
 
 ---
 
