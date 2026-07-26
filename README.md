@@ -59,7 +59,7 @@ curl -fsSL https://raw.githubusercontent.com/woznaut/telegram-codex-bridge/maste
 ### Requirements
 
 - An always-on Linux or macOS machine
-- An existing [TritonAI Harness](https://tritonai.io) or [Codex CLI](https://codex.new) installation
+- An existing [TritonAI Harness](https://tritonai.ucsd.edu) or [Codex CLI](https://codex.new) installation
 - A Telegram bot token (from [@BotFather](https://t.me/BotFather))
 - Node >= 24 (if building from source)
 
@@ -117,7 +117,7 @@ You (Telegram) → Bridge (on your machine) → Harness app-server → your proj
 ```
 
 - **Telegram** is the control surface
-- **Bridge** translates between Telegram UX and the Harness protocol
+- **Bridge** translates between Telegram UX and the Codex protocol
 - **Harness / Codex CLI** remains the execution engine
 - Everything runs on **your machine** — self-hosted, single-user, high-trust
 
